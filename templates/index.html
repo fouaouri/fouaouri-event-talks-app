@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BigQuery Release Pulse</title>
+  <!-- Google Fonts: Inter and Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="/static/style.css">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <!-- Aurora Background blobs -->
+  <div class="aurora-bg">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-icon-box">
+          <i data-lucide="database"></i>
+        </div>
+        <div class="brand-info">
+          <h1>BigQuery Release Pulse</h1>
+          <p class="subtitle">Stay updated with Google BigQuery changes and share insights instantly</p>
+        </div>
+      </div>
+      
+      <div class="header-actions">
+        <!-- Live count indicator -->
+        <div id="stats-badge" class="stats-badge glass-panel">
+          <span id="update-count">0</span> updates loaded
+        </div>
+        
+        <!-- Refresh Button -->
+        <button type="button" id="refresh-btn" class="btn btn-primary" title="Refresh release notes">
+          <i data-lucide="refresh-cw" id="refresh-icon"></i>
+          <span>Refresh Feed</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Toolbar: Search & Filter -->
+    <section class="toolbar-section glass-panel">
+      <div class="search-box">
+        <i data-lucide="search" class="search-icon"></i>
+        <input type="text" id="search-input" placeholder="Search release notes by keywords...">
+      </div>
+      
+      <div class="filter-box">
+        <span class="filter-label">Filter by type:</span>
+        <div class="filter-tabs">
+          <button type="button" class="filter-tab active" data-category="all">All</button>
+          <button type="button" class="filter-tab" data-category="Feature">Features</button>
+          <button type="button" class="filter-tab" data-category="Issue">Issues</button>
+          <button type="button" class="filter-tab" data-category="Deprecation">Deprecations</button>
+          <button type="button" class="filter-tab" data-category="Other">Others</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Content / Cards Grid -->
+    <main class="main-content">
+      <!-- Loading State -->
+      <div id="loading-state" class="state-container">
+        <div class="spinner-wrapper">
+          <div class="double-bounce1"></div>
+          <div class="double-bounce2"></div>
+        </div>
+        <p>Fetching latest release notes from Google Cloud feed...</p>
+      </div>
+
+      <!-- Empty State -->
+      <div id="empty-state" class="state-container hidden">
+        <i data-lucide="inbox" class="empty-icon"></i>
+        <h3>No updates found</h3>
+        <p>Try adjusting your search query or filter criteria.</p>
+      </div>
+
+      <!-- Cards Grid -->
+      <div id="cards-grid" class="cards-grid hidden"></div>
+    </main>
+  </div>
+
+  <!-- Multi-select Tweet Drawer (Floating bottom bar) -->
+  <div id="tweet-drawer" class="tweet-drawer glass-panel hidden">
+    <div class="drawer-left">
+      <i data-lucide="check-square" class="drawer-icon"></i>
+      <div class="drawer-info">
+        <span id="selected-count" class="selected-count">0</span> updates selected
+      </div>
+    </div>
+    <div class="drawer-actions">
+      <button type="button" id="clear-selection-btn" class="btn btn-secondary">Clear</button>
+      <button type="button" id="tweet-selected-btn" class="btn btn-primary btn-tweet">
+        <i data-lucide="twitter"></i>
+        <span>Tweet Selected</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Tweet Preview Modal -->
+  <div id="tweet-modal" class="modal-overlay hidden">
+    <div class="modal-content glass-panel">
+      <div class="modal-header">
+        <h3>Tweet Preview</h3>
+        <button type="button" id="close-modal-btn" class="modal-close"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="tweet-preview-box">
+          <div class="tweet-user">
+            <div class="tweet-avatar">FO</div>
+            <div class="tweet-user-info">
+              <span class="tweet-display-name">fouaouri</span>
+              <span class="tweet-handle">@fzouaourikt</span>
+            </div>
+          </div>
+          <textarea id="tweet-textarea" class="tweet-textarea" rows="6"></textarea>
+          <div class="tweet-char-counter">
+            <span id="char-count">0</span> / 280 characters
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="cancel-tweet-btn" class="btn btn-secondary">Cancel</button>
+        <button type="button" id="confirm-tweet-btn" class="btn btn-primary">
+          <i data-lucide="send"></i>
+          <span>Open Web Intent</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast glass-panel hidden">
+    <i data-lucide="info" id="toast-icon"></i>
+    <span id="toast-message">Notification message</span>
+  </div>
+
+  <!-- JavaScript -->
+  <script src="/static/app.js"></script>
+</body>
+</html>
